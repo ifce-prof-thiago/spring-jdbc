@@ -14,9 +14,18 @@ public class TaskController {
     JdbcTemplate jdbc;
 
     @PostMapping
-    void createTask() {
-        IO.println("Task created");
+    void createTask(@RequestBody CreateTask task) {
+        IO.println("Task created: " + task);
+        String sql = "INSERT INTO tasks(name, is_completed) VALUES (?, ?)";
+        jdbc.update(
+                sql,
+                task.name,
+                task.isCompleted
+        );
     }
+
+    record CreateTask(String name, Boolean isCompleted){}
+
 
     @PutMapping
     void updateTask() {
