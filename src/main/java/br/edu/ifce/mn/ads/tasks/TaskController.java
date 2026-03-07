@@ -39,9 +39,10 @@ public class TaskController {
 
     record UpdateTask(Long id, String name, Boolean isCompleted){}
 
-    @DeleteMapping
-    void deleteTask() {
-        IO.println("Task deleted");
+    @DeleteMapping("{task_id}")
+    void deleteTask(@PathVariable("task_id") Long taskId) {
+        String sql = "DELETE FROM tasks WHERE id=?";
+        jdbc.update(sql, taskId);
     }
 
     @GetMapping
