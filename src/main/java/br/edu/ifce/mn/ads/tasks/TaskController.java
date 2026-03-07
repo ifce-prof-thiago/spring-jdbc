@@ -1,5 +1,6 @@
 package br.edu.ifce.mn.ads.tasks;
 
+import jakarta.websocket.server.PathParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
@@ -24,20 +25,22 @@ public class TaskController {
         );
     }
 
-    record CreateTask(String name, Boolean isCompleted){}
+    record CreateTask(String name, Boolean isCompleted) {
+    }
 
-    @PutMapping
-    void updateTask(@RequestBody UpdateTask task) {
+    @PutMapping("{task_id}")
+    void updateTask(@PathVariable("task_id") Long taskId, @RequestBody UpdateTask task) {
         String sql = "UPDATE tasks SET name=?, is_completed=? WHERE id=?";
         jdbc.update(
                 sql,
                 task.name,
                 task.isCompleted,
-                task.id()
+                taskId
         );
     }
 
-    record UpdateTask(Long id, String name, Boolean isCompleted){}
+    record UpdateTask(String name, Boolean isCompleted) {
+    }
 
     @DeleteMapping
     void deleteTask() {
@@ -55,7 +58,8 @@ public class TaskController {
         ));
     }
 
-    record FilterTask(Long id, String name, Boolean isCompleted, LocalDateTime createdAt) { }
+    record FilterTask(Long id, String name, Boolean isCompleted, LocalDateTime createdAt) {
+    }
 }
 
 
