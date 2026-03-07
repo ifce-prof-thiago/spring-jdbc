@@ -1,0 +1,45 @@
+package br.edu.ifce.mn.ads.tasks;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@RestController
+@RequestMapping("tasks")
+public class TaskController {
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @PostMapping
+    void createTask() {
+        IO.println("Task created");
+    }
+
+    @PutMapping
+    void updateTask() {
+        IO.println("Task updated");
+    }
+
+    @DeleteMapping
+    void deleteTask() {
+        IO.println("Task deleted");
+    }
+
+    @GetMapping
+    List<FilterTask> filterTasks() {
+        String sql = "SELECT * FROM tasks";
+        return jdbc.query(sql, (rs, rowNumber) -> new FilterTask(
+                rs.getLong("id"),
+                rs.getString("name"),
+                rs.getBoolean("is_completed"),
+                rs.getTimestamp("created_at").toLocalDateTime()
+        ));
+    }
+
+    record FilterTask(Long id, String name, Boolean isCompleted, LocalDateTime createdAt) { }
+}
+
+

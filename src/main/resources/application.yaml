@@ -1,3 +1,5 @@
 spring:
-  application:
-    name: spring-jdbc
+  datasource:
+    url: jdbc:postgresql://localhost:5432/spring_jdbc
+    username: postgres
+    password: postgres
