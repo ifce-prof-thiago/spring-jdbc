@@ -26,11 +26,18 @@ public class TaskController {
 
     record CreateTask(String name, Boolean isCompleted){}
 
-
     @PutMapping
-    void updateTask() {
-        IO.println("Task updated");
+    void updateTask(@RequestBody UpdateTask task) {
+        String sql = "UPDATE tasks SET name=?, is_completed=? WHERE id=?";
+        jdbc.update(
+                sql,
+                task.name,
+                task.isCompleted,
+                task.id()
+        );
     }
+
+    record UpdateTask(Long id, String name, Boolean isCompleted){}
 
     @DeleteMapping
     void deleteTask() {

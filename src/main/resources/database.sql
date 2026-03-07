@@ -11,4 +11,4 @@ INSERT INTO tasks(name) VALUES ('Estudar Spring');
 INSERT INTO tasks(name) VALUES ('Estudar VueJSa JPA');
 INSERT INTO tasks(name) VALUES ('Fazer aula de Pilates');
 
-SELECT * FROM tasks;
+SELECT * FROM tasks order by ID;
